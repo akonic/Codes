@@ -1,61 +1,64 @@
 class Solution {
-
-    boolean helper(char[][] board, String word, int i, int j, int len, int c, int n, int m, int[][] visited) {
-
-        if (c == len) {
+    boolean dfs(char[][] board,boolean[][] vis, String word,int i,int j,int k)
+    {
+        if(k==word.length())
+        {
             return true;
         }
-
-        if (i + 1 < n && visited[i + 1][j] == 0 && board[i + 1][j] == word.charAt(c)) {
-            visited[i + 1][j] = 1;
-            if (helper(board, word, i + 1, j, len, c + 1, n, m, visited))
+        //vis[i][j]=true;
+        if(i+1<board.length && !vis[i+1][j] && word.charAt(k)==board[i+1][j])
+        {
+            vis[i+1][j]=true;
+            if(dfs(board,vis,word,i+1,j,k+1))
+            {
                 return true;
-            visited[i + 1][j] = 0;
+            }
+            vis[i+1][j]=false;
         }
-
-        if (j + 1 < m && visited[i][j + 1] == 0 && board[i][j + 1] == word.charAt(c)) {
-            visited[i][j + 1] = 1;
-            if (helper(board, word, i, j + 1, len, c + 1, n, m, visited))
+        if(j+1<board[0].length && !vis[i][j+1] && word.charAt(k)==board[i][j+1])
+        {
+            vis[i][j+1]=true;
+            if(dfs(board,vis,word,i,j+1,k+1))
+            {
                 return true;
-            visited[i][j + 1] = 0;
+            }
+            vis[i][j+1]=false;
         }
-
-        if (i - 1 >= 0 && visited[i - 1][j] == 0 && board[i - 1][j] == word.charAt(c)) {
-            visited[i - 1][j] = 1;
-            if (helper(board, word, i - 1, j, len, c + 1, n, m, visited))
+        if(i-1>=0 && !vis[i-1][j] &&  word.charAt(k)==board[i-1][j])
+        {
+            vis[i-1][j]=true;
+            if(dfs(board,vis,word,i-1,j,k+1))
+            {
                 return true;
-            visited[i - 1][j] = 0;
+            }
+            vis[i-1][j]=false;
         }
-
-        if (j - 1 >= 0 && visited[i][j - 1] == 0 && board[i][j - 1] == word.charAt(c)) {
-            visited[i][j - 1] = 1;
-            if (helper(board, word, i, j - 1, len, c + 1, n, m, visited))
+        if(j-1>=0 && !vis[i][j-1] && word.charAt(k)==board[i][j-1])
+        {
+            vis[i][j-1]=true;
+            if(dfs(board,vis,word,i,j-1,k+1))
+            {
                 return true;
-            visited[i][j - 1] = 0;
+            }
+            vis[i][j-1]=false;
         }
-
         return false;
     }
-
     public boolean exist(char[][] board, String word) {
-
         int n = board.length;
         int m = board[0].length;
-        int len = word.length();
-
-        int[][] visited = new int[n][m];
-
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
-
-                if (board[i][j] == word.charAt(0)) {
-
-                    visited[i][j] = 1;
-
-                    if (helper(board, word, i, j, len, 1, n, m, visited))
+        for(int i=0;i<n;i++)
+        {
+            for(int j=0;j<m;j++)
+            {
+                if(board[i][j]==word.charAt(0))
+                {
+                    boolean[][] vis = new boolean[n][m];
+                    vis[i][j]=true;
+                    if(dfs(board,vis,word,i,j,1))
+                    {
                         return true;
-
-                    visited[i][j] = 0;
+                    }
                 }
             }
         }
